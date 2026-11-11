@@ -24,8 +24,25 @@ const categoryIcons = {
   "Смартфоны": "phone",
   "Наушники": "head",
 };
+// Representative product photos for the demo catalog. Each category keeps a
+// matching illustration underneath so the card still looks good offline.
+const categoryPhotos = {
+  "Персональные компьютеры": "https://images.unsplash.com/photo-1783783197323-31f5291db6f7?auto=format&fit=crop&w=800&q=80",
+  "Готовые игровые комплекты": "https://images.unsplash.com/photo-1636489953081-c4ebbd50fa3a?auto=format&fit=crop&w=800&q=80",
+  "Ноутбуки": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
+  "Мониторы": "https://images.unsplash.com/photo-1512729427793-a4f31a3cc3c6?auto=format&fit=crop&w=800&q=80",
+  "Комплектующие": "https://images.unsplash.com/photo-1712701815718-29f5fe510c0e?auto=format&fit=crop&w=800&q=80",
+  "Мыши": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80",
+  "Клавиатуры": "https://images.unsplash.com/photo-1586645068267-21a3e8949fdb?auto=format&fit=crop&w=800&q=80",
+  "Смартфоны": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+  "Наушники": "https://images.unsplash.com/photo-1613629758552-443027994609?auto=format&fit=crop&w=800&q=80",
+};
 const categoryOrder = Object.keys(categoryIcons);
 const svg = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true">${S[key] || S.chip}</svg>`;
+const productPicture = (category, name) => {
+  const photo = categoryPhotos[category];
+  return `${svg(categoryIcons[category] || "chip")}${photo ? `<img class="product-photo" src="${photo}" alt="${escapeHtml(name)}" loading="lazy" onerror="this.remove()">` : ""}`;
+};
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[char]));
@@ -79,11 +96,10 @@ function renderProducts(products) {
   }
 
   gridElement.innerHTML = products.map((product) => {
-    const icon = categoryIcons[product.category] || "chip";
     const stockLabel = product.stock > 0 ? "В наличии" : "Нет в наличии";
     return `
       <article class="card lift" tabindex="0">
-        <div class="pic">${svg(icon)}</div>
+        <div class="pic">${productPicture(product.category, product.name)}</div>
         <div class="info">
           <div class="brand"><span>${escapeHtml(product.category)}</span><span class="stock">${stockLabel}</span></div>
           <div class="name">${escapeHtml(product.name)}</div>
@@ -170,10 +186,9 @@ function addToCart(productId) {
 function showProductDetails(productId) {
   const product = allProducts.find((item) => item.id === productId);
   if (!product) return;
-  const icon = categoryIcons[product.category] || "chip";
   document.getElementById("product-details").innerHTML = `
     <div class="product-detail">
-      <div class="pic">${svg(icon)}</div>
+      <div class="pic">${productPicture(product.category, product.name)}</div>
       <div>
         <h3>${escapeHtml(product.name)}</h3>
         <p>${escapeHtml(product.description || "Описание пока не добавлено.")}</p>
@@ -390,6 +405,7 @@ function updateActiveLink() {
     current = navItems[0];                       
   } else if (scrollable && atBottom) {
     current = navItems[navItems.length - 1];   
+  }
 
   navItems.forEach((item) => item.link.classList.toggle('on', item === current));
 }
