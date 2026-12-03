@@ -1,3 +1,20 @@
-# PZI-b--1-24-1
-Команда номер 1
-<img width="554" height="554" alt="images" src="https://github.com/user-attachments/assets/0b9a3042-8550-4043-9523-9d65d450d7de" />
+# OverClock — магазин техники
+
+Веб-магазин техники с каталогом товаров и подбором компьютера.
+
+## Структура проекта
+
+- `frontend/` — страницы и интерфейс магазина.
+- `backend/` — API на Express и локальная база SQLite.
+
+## Запуск
+
+Для backend требуется Node.js. В терминале VS Code выполни:
+
+```powershell
+cd backend
+npm install
+node server.js
+```
+
+Затем открой `frontend/index.html` через расширение Live Server. Подробности смотри в `backend/README.md`.
